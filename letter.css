@@ -1,0 +1,633 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif; /* إضافة خط احتياطي */
+}
+
+body {
+    background: linear-gradient(#020111, #081b38, #102d55);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* تنعيم حركة النجوم منعاً لأي قفزة فجائية */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 120px 120px;
+    animation: starsMove 60s linear infinite;
+}
+
+@keyframes starsMove {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 120px;
+    }
+}
+
+.moon {
+    position: absolute;
+    top: 60px;
+    right: 120px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.8); /* تنعيم الإضاءة */
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .2);
+}
+
+/* ================= ENVELOPE (تعديل الأسامي لتطابق الـ HTML) ================= */
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #d84d68; /* هذا يمثل الـ envelope-back تلقائياً */
+    cursor: pointer;
+    transition: .8s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff6f91;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    z-index: 3;
+}
+
+.envelope-top {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fab;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transition: 1s ease;
+    transform-origin: top;
+    z-index: 4;
+}
+
+.seal-heart {
+    position: absolute;
+    font-size: 40px;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    animation: beat 1.5s infinite ease-in-out;
+    filter: drop-shadow(0 0 8px #ff4d6d);
+    z-index: 5; /* لضمان ظهوره فوق كل طبقات الجواب */
+}
+
+@keyframes beat {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+/* ================= LETTER CONTENT ================= */
+
+.letter {
+    animation: showLetter 1s ease-out;
+    display: none;
+    position: absolute;
+    width: 700px;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, .1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+@keyframes showLetter {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 65px;
+    color: #FFD700;
+    margin-bottom: 30px;
+    animation: glow 2s infinite alternate ease-in-out;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700;
+    }
+    to {
+        text-shadow: 0 0 20px #FFD700, 0 0 40px #fff, 0 0 50px #FFD700;
+    }
+}
+
+/* ================= GALLERY & SLIDER ================= */
+
+.gallery {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.gallery h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+
+.slider {
+    width: 420px;
+    height: 520px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, .2);
+}
+
+.slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 1s ease;
+}
+
+/* ================= EFFECTS (الورد والشهب) ================= */
+
+.rose {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.shooting-star {
+    position: absolute;
+    top: 80px;
+    left: -200px;
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(to right, white, transparent);
+    transform: rotate(-25deg);
+    animation: shoot 6s linear infinite;
+    box-shadow: 0 0 15px white;
+    z-index: 1;
+}
+
+@keyframes shoot {
+    0% {
+        left: -250px;
+        top: 80px;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        left: 120%;
+        top: 300px;
+        opacity: 0;
+    }
+}
+/* ================= CURSOR & SPARKLES ================= */
+#cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff4d6d;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px #ff4d6d;
+    z-index: 999999;
+    transition: transform .08s linear;
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 16px;
+    animation: sparkle 0.8s linear forwards;
+    z-index: 999998;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-35px) scale(1.8);
+    }
+}
+
+/* ================= ENVELOPE PARTS ================= */
+/* تم دمج الخصائص هنا وحذف التكرار القديم لضمان ثبات الأبعاد */
+.envelope {
+    position: relative;
+    width: 340px;
+    height: 220px;
+    cursor: pointer;
+    transition: 1s ease;
+    z-index: 5;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff7b9c;
+    border-radius: 8px;
+}
+
+.envelope-paper {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 300px;
+    height: 180px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #ff4d6d;
+    transition: 1.5s ease;
+    z-index: 2;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff5f87;
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    z-index: 5;
+}
+
+.envelope-top {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff91ad;
+    clip-path: polygon(0 0, 50% 52%, 100% 0);
+    transform-origin: top;
+    transition: 1s ease;
+    z-index: 6;
+}
+
+/* ================= TYPING & BUTTONS ================= */
+#typing {
+    line-height: 40px;
+    font-size: 22px;
+    margin-bottom: 40px;
+    min-height: 220px;
+}
+
+button {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 40px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff4d6d;
+}
+
+/* ================= MESSAGES & HEARTS ================= */
+#loveMessage {
+    display: none;
+    position: absolute;
+    text-align: center;
+    color: white;
+    font-size: 35px;
+    animation: zoom 1s ease-out;
+    z-index: 20;
+}
+
+#loveMessage h2 {
+    animation: pulse 1s infinite ease-in-out;
+}
+
+#hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: floatHeart linear forwards;
+    opacity: .9;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) scale(.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes zoom {
+    from {
+        transform: scale(.3);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ================= MEMORIES GALLERY ================= */
+/* ================= GALLERY (ظاهرة وثابتة) ================= */
+.memories {
+    margin-top: 50px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 10; /* لضمان إنها فوق الخلفية وتحت الجواب عند التكبير */
+}
+
+.memories h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #FFD700;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px gold;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 220px);
+    gap: 30px;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 6px solid white;
+    box-shadow: 0 0 30px rgba(255, 255, 255, .3);
+    transition: .6s ease;
+    cursor: pointer;
+    opacity: 1; /* الصور واضحة 100% من البداية */
+    transform: translateY(0); /* إلغاء أي تحريك قديم */
+}
+
+.gallery img:hover {
+    transform: scale(1.12) rotate(2deg);
+    box-shadow: 0 0 40px #FFD700;
+}
+
+/* تصليح: إضافة كود الـ Keyframes الناقص لظهور الصور */
+@keyframes showPhoto {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ================= GALLERY ANIMATION DELAYS ================= */
+.gallery img:nth-child(1) { animation-delay: 0.5s; }
+.gallery img:nth-child(2) { animation-delay: 1s; }
+.gallery img:nth-child(3) { animation-delay: 1.5s; }
+.gallery img:nth-child(4) { animation-delay: 2s; }
+.gallery img:nth-child(5) { animation-delay: 2.5s; }
+.gallery img:nth-child(6) { animation-delay: 3s; }
+
+@keyframes showPhoto {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= IMAGE PREVIEW WINDOW ================= */
+#preview {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+}
+
+#preview img {
+    max-width: 85%;
+    max-height: 85%;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.5); /* تنعيم الشادو */
+}
+
+/* ================= LOVE PARTICLES (EFFECT) ================= */
+.love-particle {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    animation: explode 2s linear forwards;
+    z-index: 999999;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(2);
+    }
+}
+
+#loveBtn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ================= ENDING SCREEN ================= */
+#ending {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #020111;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease; /* تحديد الـ opacity */
+    z-index: 9999999;
+}
+
+#ending h1 {
+    font-size: 70px;
+    font-family: 'Great Vibes', cursive;
+    color: #FFD700;
+}
+
+#ending h2 {
+    font-size: 60px;
+    margin: 20px;
+    color: white;
+}
+
+#ending p {
+    font-size: 30px;
+    color: #ddd;
+}
+
+#ending h3 {
+    margin-top: 40px;
+    font-size: 35px;
+    color: #ff4d6d;
+}
+
+#ending span {
+    margin-top: 25px;
+    font-size: 28px;
+    color: white;
+}
+
+/* ================= BACKGROUND CLOUDS ================= */
+.cloud {
+    position: absolute;
+    width: 320px;
+    height: 90px;
+    background: rgba(255, 255, 255, .08);
+    border-radius: 100px;
+    filter: blur(25px);
+    animation: cloudMove 80s linear infinite;
+}
+
+.cloud1 { top: 80px; left: -350px; }
+.cloud2 { top: 220px; left: -600px; animation-duration: 120s; }
+.cloud3 { top: 420px; left: -900px; animation-duration: 100s; }
+
+@keyframes cloudMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(2400px); } /* زيادة المسافة لضمان الخروج من الشاشات الكبيرة */
+}
+
+/* ================= METEORS EFFECT ================= */
+.meteor {
+    position: fixed;
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(to right, #fff, transparent);
+    transform: rotate(-30deg);
+    animation: meteor 2s linear forwards;
+    box-shadow: 0 0 15px white;
+}
+
+@keyframes meteor {
+    0% {
+        transform: translate(0,0) rotate(-30deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(600px, 450px) rotate(-30deg);
+        opacity: 0;
+    }
+}
+
+/* ================= RESPONSIVE DESIGN (MOBILE) ================= */
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+        padding: 25px;
+    }
+    .letter {
+        width: 92%; /* تظبيط الهوامش عشان متخرجش بره الشاشة */
+        padding: 25px;
+    }
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .gallery img {
+        width: 100%;
+        max-width: 280px; /* تحجيم الصور عشان متبقاش عملاقة */
+        margin: 0 auto;
+        height: auto;
+        aspect-ratio: 4/5; /* الحفاظ على أبعاد الصورة ثابتة */
+    }
+    h1 { font-size: 45px; }
+    #ending h1 { font-size: 50px; }
+    #ending h2 { font-size: 40px; }
+    .moon {
+        width: 90px;
+        height: 90px;
+        right: 20px;
+        top: 20px;
+    }
+}
